@@ -1,4 +1,4 @@
-# AquaMQTT ported to ESPHome - Man-in-the-middle mode (AquaMQTT board, Arduino Nano ESP32)
+# AquaMQTT ported to ESPHome - Man-in-the-middle mode (AquaMQTT board)
 #
 # The ESP sits between the HMI (display) and the main controller on two separate one-wire buses:
 #   - reads 194 from the HMI, forwards it (with overrides) to the main controller
@@ -13,7 +13,7 @@ esphome:
   friendly_name: ${friendly_name}
 
 esp32:
-  board: esp32-s3-devkitc-1   # arduino_nano_esp32 works too, same GPIO numbers below
+  board: esp32-s3-devkitc-1
   framework:
     type: esp-idf
 
@@ -41,14 +41,14 @@ time:
 
 uart:
   - id: uart_main          # towards the main controller (Serial2 in the original firmware)
-    rx_pin: GPIO5          # D2
-    tx_pin: GPIO6          # D3
+    rx_pin: GPIO5
+    tx_pin: GPIO6
     baud_rate: 9550
     stop_bits: 2           # use 1 for e.g. Thermor Aeromax 5 (original issue #80)
     rx_buffer_size: 512
   - id: uart_hmi           # towards the HMI / display (Serial1 in the original firmware)
-    rx_pin: GPIO7          # D4
-    tx_pin: GPIO8          # D5
+    rx_pin: GPIO7
+    tx_pin: GPIO8
     baud_rate: 9550
     stop_bits: 2
     rx_buffer_size: 512
