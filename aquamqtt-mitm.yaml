@@ -35,7 +35,7 @@ wifi:
   # fallback hotspot when the normal Wi-Fi cannot be reached
   ap:
     ssid: AquaMQTT V3/V4 Setup
-    password: !secret ap_password
+    password: "configesp"
 
 captive_portal:
 
