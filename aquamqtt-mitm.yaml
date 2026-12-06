@@ -38,10 +38,6 @@ time:
   - platform: homeassistant
     id: ha_time
     timezone: Europe/Amsterdam
-  # Optional: the DS3231 on the AquaMQTT board (register compatible with DS1307)
-  # - platform: ds1307
-  #   id: rtc_time
-  #   update_interval: never
 
 # GPIO numbers = Arduino Nano ESP32 D2..D7 (AquaMQTT board rev 1.0 / 2.0)
 uart:
