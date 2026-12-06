@@ -32,6 +32,15 @@ This board has no TX-enable pins, so `main_tx_enable_pin` and `hmi_tx_enable_pin
 
 Because ESPHome's public UART API does not expose the physical RX/TX GPIO numbers of a `UARTComponent`, the pins are specified twice: once in the native `uart:` blocks and once under `aquamqtt:`. Both must match.
 
+### Listener or man-in-the-middle: PSTRH bridge
+
+The `PSTRH` bridge (jumper) on the board must match the mode in your YAML:
+
+| PSTRH | Mode | YAML |
+|-------|------|------|
+| Bridged | Listener (read only) | `aquamqtt-listener.yaml` |
+| Open (bridge removed) | Man-in-the-middle (read and control) | `aquamqtt-mitm.yaml` |
+
 ## Wi-Fi provisioning
 
 The example has no fixed Wi-Fi SSID or password. Instead, it starts an ESPHome fallback access point named `AquaMQTT V3/V4 Setup`. With `captive_portal:` enabled, connect to that hotspot and enter your real Wi-Fi credentials in the portal.
