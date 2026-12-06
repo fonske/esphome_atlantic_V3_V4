@@ -4,15 +4,17 @@ esphome:
   name: aquamqtt-listener
 
 esp32:
-  board: arduino_nano_esp32
+  board: esp32-s3-devkitc-1   # arduino_nano_esp32 works too, same GPIO numbers below
   framework:
     type: esp-idf
 
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/fonske/esphome_atlantic_V3_V4
+      ref: main
     components: [aquamqtt]
+    refresh: 1d
 
 logger:
 api:
