@@ -63,6 +63,28 @@ aquamqtt:
 
 In listener mode only one UART is used, and no frames are sent or modified.
 
+## DS18B20 temperature sensor (optional)
+
+The AquaMQTT V2.0 board (Atom S3 Lite) has a 3-pin connector for a DS18B20 temperature sensor, marked `ds18b20` on the board. Its pins are `GND`, `S` (data, connected to GPIO38) and `3V3`.
+
+![AquaMQTT V2.0 board with the DS18B20 connector](images/ds18b20.jpg)
+
+Both example YAMLs already contain the sensor, called `external_temp`:
+
+```yaml
+one_wire:
+  - platform: gpio
+    pin: GPIO38
+
+sensor:
+  - platform: dallas_temp
+    id: external_temp
+    name: external_temp
+    update_interval: 30s
+```
+
+If you don't fit a DS18B20, remove the `one_wire:` block and the `dallas_temp` sensor from your YAML. With more than one DS18B20 on the wire, give each sensor an `address:`; ESPHome prints the addresses in the log at startup.
+
 ## Credits
 
 Based on [AquaMQTT](https://github.com/tspopp/AquaMQTT) and the V5 port at [Heronimonimo/esphome_atlantic_v5](https://github.com/Heronimonimo/esphome_atlantic_v5).
