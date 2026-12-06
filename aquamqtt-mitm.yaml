@@ -63,8 +63,6 @@ aquamqtt:
   mode: MITM
   main_uart_id: uart_main
   hmi_uart_id: uart_hmi
-  main_tx_enable_pin: GPIO9   # D6, board rev 2.0 only (harmless on rev 1.0)
-  hmi_tx_enable_pin: GPIO10   # D7, board rev 2.0 only
   time_id: ha_time
   override_time: true
   max_water_temperature: 62     # used by BOOST and the PV modes
