@@ -18,14 +18,17 @@ Put this directory in a Git repository and reference it with `external_component
 
 ## Hardware
 
-The default pin mapping used by the example is:
+Pin mapping on the AquaMQTT V2.0 board (Atom S3 Lite), as used in the example YAMLs:
 
-| Signal  | GPIO |
-|---------|------|
-| MAIN RX | TODO |
-| MAIN TX | TODO |
-| HMI RX  | TODO |
-| HMI TX  | TODO |
+| Signal  | GPIO   |
+|---------|--------|
+| MAIN RX | GPIO5  |
+| MAIN TX | GPIO6  |
+| HMI RX  | GPIO7  |
+| HMI TX  | GPIO8  |
+| DS18B20 | GPIO38 |
+
+This board has no TX-enable pins, so `main_tx_enable_pin` and `hmi_tx_enable_pin` are not used.
 
 Because ESPHome's public UART API does not expose the physical RX/TX GPIO numbers of a `UARTComponent`, the pins are specified twice: once in the native `uart:` blocks and once under `aquamqtt:`. Both must match.
 
