@@ -36,6 +36,11 @@ aquamqtt:
   mode: LISTENER
   uart_id: uart_bus
 
+# DS18B20 on GPIO38
+one_wire:
+  - platform: gpio
+    pin: GPIO38
+
 sensor:
   - platform: aquamqtt
     water_temperature:
@@ -58,6 +63,10 @@ sensor:
       name: Messages handled
     stats_listener_msg_crc_fail:
       name: CRC errors
+  - platform: dallas_temp
+    id: external_temp
+    name: external_temp
+    update_interval: 30s
 
 binary_sensor:
   - platform: aquamqtt
