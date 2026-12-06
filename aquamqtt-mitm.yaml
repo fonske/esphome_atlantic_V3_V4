@@ -71,6 +71,11 @@ aquamqtt:
   absence_water_temperature: 20 # used by ABSENCE
   update_interval: 5s           # statistics / override state
 
+# DS18B20 on GPIO38
+one_wire:
+  - platform: gpio
+    pin: GPIO38
+
 sensor:
   - platform: aquamqtt
     water_temperature:
@@ -145,6 +150,10 @@ sensor:
       name: Main CRC errors
     stats_main_msg_sent:
       name: Main messages sent
+  - platform: dallas_temp
+    id: external_temp
+    name: external_temp
+    update_interval: 30s
 
 binary_sensor:
   - platform: aquamqtt
