@@ -4,7 +4,7 @@ esphome:
   name: aquamqtt-listener
 
 esp32:
-  board: esp32-s3-devkitc-1   # arduino_nano_esp32 works too, same GPIO numbers below
+  board: esp32-s3-devkitc-1
   framework:
     type: esp-idf
 
@@ -26,8 +26,8 @@ wifi:
 
 uart:
   - id: uart_bus
-    rx_pin: GPIO5          # D2
-    tx_pin: GPIO6          # D3 (not used for sending in listener mode)
+    rx_pin: GPIO5
+    tx_pin: GPIO6          # not used for sending in listener mode
     baud_rate: 9550
     stop_bits: 2
     rx_buffer_size: 512
