@@ -23,6 +23,12 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # fallback hotspot when the normal Wi-Fi cannot be reached
+  ap:
+    ssid: AquaMQTT V3/V4 Setup
+    password: !secret ap_password
+
+captive_portal:
 
 uart:
   - id: uart_bus
