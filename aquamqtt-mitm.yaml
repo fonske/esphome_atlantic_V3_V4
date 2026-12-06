@@ -39,7 +39,6 @@ time:
     id: ha_time
     timezone: Europe/Amsterdam
 
-# GPIO numbers = Arduino Nano ESP32 D2..D7 (AquaMQTT board rev 1.0 / 2.0)
 uart:
   - id: uart_main          # towards the main controller (Serial2 in the original firmware)
     rx_pin: GPIO5          # D2
