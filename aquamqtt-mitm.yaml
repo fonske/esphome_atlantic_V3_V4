@@ -188,6 +188,13 @@ text_sensor:
       name: Setup state
     time:
       name: Heat pump time
+      filters:
+        # the heat pump sends its time every second; publish it at most once a minute
+        - lambda: |-
+            static uint32_t last = 0;
+            if (last != 0 && millis() - last < 60000) return {};
+            last = millis();
+            return x;
     date:
       name: Heat pump date
     boiler_brand:
