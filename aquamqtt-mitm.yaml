@@ -6,7 +6,7 @@
 
 substitutions:
   name: aquamqtt
-  friendly_name: Heat pump water heater
+  friendly_name: WP boiler
 
 esphome:
   name: ${name}
