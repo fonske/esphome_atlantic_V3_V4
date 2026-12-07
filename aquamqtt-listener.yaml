@@ -2,6 +2,7 @@
 
 esphome:
   name: aquamqtt-listener
+  friendly_name: WP boiler
 
 esp32:
   board: esp32-s3-devkitc-1
