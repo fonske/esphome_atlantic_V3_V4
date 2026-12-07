@@ -1,0 +1,232 @@
+# WP boiler dashboard for the ESPHome AquaMQTT V3/V4 firmware (aquamqtt-mitm.yaml)
+# Entity IDs assume the device friendly_name "WP boiler".
+type: masonry
+path: wp-boiler
+title: WP boiler
+icon: mdi:thermometer-water
+cards:
+  - type: entities
+    title: WP boiler
+    show_header_toggle: false
+    entities:
+      - entity: climate.wp_boiler_water_heater
+        name: Atlantic Explorer v3
+      - entity: select.wp_boiler_set_operation_mode
+        name: Operation Mode
+      - entity: select.wp_boiler_set_operation_type
+        name: Operation Type
+      - entity: select.wp_boiler_set_air_duct
+        name: AirDuct Configuration
+      - entity: select.wp_boiler_set_exhaust_fan
+        name: Fan Exhaust Configuration
+      - entity: select.wp_boiler_set_installation
+        name: Installation Configuration
+      - entity: switch.wp_boiler_allow_heating_element
+        name: Allow Heating Element
+      - entity: switch.wp_boiler_emergency_mode
+        name: Emergency Mode (Disabled Heatpump)
+      - entity: switch.wp_boiler_pv_mode_heat_pump
+        name: PV Mode Heat Pump
+      - entity: switch.wp_boiler_pv_mode_heating_element
+        name: PV Mode Heating Element
+      - entity: button.wp_boiler_reset_overrides
+        name: Reset Overrides
+      - entity: number.wp_boiler_set_target_water_temperature
+        name: Target Temperature
+
+  - type: history-graph
+    hours_to_show: 32
+    entities:
+      - entity: sensor.wp_boiler_water_temperature
+        name: Boiler temperatuur
+      - entity: sensor.wp_boiler_target_water_temperature
+        name: Boiler ingesteld
+      - entity: sensor.wp_boiler_external_temp
+        name: Externe temperatuur
+
+  - type: entities
+    show_header_toggle: false
+    state_color: true
+    entities:
+      - entity: binary_sensor.wp_boiler_heat_pump
+        name: Heatpump
+      - entity: binary_sensor.wp_boiler_fan
+        name: Fan
+      - entity: sensor.wp_boiler_fan_pwm
+        name: Fan PWM
+      - entity: binary_sensor.wp_boiler_heating_element
+        name: Heating Element
+      - entity: binary_sensor.wp_boiler_defrost
+        name: Defrost
+      - entity: binary_sensor.wp_boiler_external_boiler
+        name: External Boiler
+      - entity: sensor.wp_boiler_water_temperature
+        name: Water Temperature
+      - entity: sensor.wp_boiler_water_temperature_upper
+        name: Water Temperature Upper
+      - entity: sensor.wp_boiler_water_temperature_lower
+        name: Water Temperature Lower
+      - entity: sensor.wp_boiler_supply_air_temperature
+        name: Supply Air Temperature
+      - entity: sensor.wp_boiler_evaporator_upper_air_temperature
+        name: Upper Evaporator Air Temperature
+      - entity: sensor.wp_boiler_evaporator_lower_air_temperature
+        name: Lower Evaporator Air Temperature
+      - entity: sensor.wp_boiler_compressor_outlet_temperature
+        name: Compressor Outlet Temperature
+      - entity: sensor.wp_boiler_external_temp
+        name: External Temperature (DS18B20)
+      - entity: sensor.wp_boiler_anti_legionella_cycles_per_month
+        name: Anti-Legionella cycles per month
+      - entity: binary_sensor.wp_boiler_pv
+        name: PV
+      - entity: binary_sensor.wp_boiler_solar
+        name: Solar
+      - entity: sensor.wp_boiler_timer_window_a
+        name: Timer Window A
+      - entity: sensor.wp_boiler_timer_window_b
+        name: Timer Window B
+      - entity: sensor.wp_boiler_total_energy
+        name: Total Energy
+      - entity: sensor.wp_boiler_heat_pump_hours
+        name: Total Heat Pump Hours
+      - entity: sensor.wp_boiler_heating_element_hours
+        name: Total Heating Element Hours
+
+  - type: entities
+    title: Vermogen
+    show_header_toggle: false
+    entities:
+      - entity: sensor.wp_boiler_total_power
+        name: Total Power
+      - entity: sensor.wp_boiler_heat_pump_power
+        name: Heat Pump Power
+      - entity: sensor.wp_boiler_heating_element_power
+        name: Heating Element Power
+      - entity: sensor.wp_boiler_grid_voltage
+        name: Grid Voltage
+      - entity: sensor.wp_boiler_current
+        name: Current
+      - entity: sensor.wp_boiler_water_production
+        name: Water Production
+
+  - type: entities
+    title: Status
+    show_header_toggle: false
+    state_color: true
+    entities:
+      - entity: sensor.wp_boiler_operation_mode
+        name: Operation Mode
+      - entity: sensor.wp_boiler_operation_type
+        name: Operation Type
+      - entity: sensor.wp_boiler_override_mode
+        name: AquaMQTT Override Mode
+      - entity: sensor.wp_boiler_active_overrides
+        name: Active Overrides
+      - entity: sensor.wp_boiler_error_code
+        name: Error Code
+      - entity: sensor.wp_boiler_last_error_report
+        name: Last Error Report
+      - entity: sensor.wp_boiler_setup_state
+        name: Setup State
+      - entity: sensor.wp_boiler_test_mode
+        name: Test Mode
+      - entity: sensor.wp_boiler_installation
+        name: Installation
+      - entity: sensor.wp_boiler_brand
+        name: Brand
+      - entity: sensor.wp_boiler_protocol
+        name: Protocol
+      - entity: sensor.wp_boiler_heat_pump_time
+        name: Heat Pump Time
+      - entity: sensor.wp_boiler_heat_pump_date
+        name: Heat Pump Date
+
+  - type: entities
+    title: Instellingen
+    show_header_toggle: false
+    entities:
+      - entity: sensor.wp_boiler_min_target_temperature
+        name: Min Target Temperature
+      - entity: sensor.wp_boiler_legionella_temperature
+        name: Legionella Temperature
+      - entity: sensor.wp_boiler_heating_element_wattage
+        name: Heating Element Wattage
+      - entity: sensor.wp_boiler_boiler_capacity
+        name: Boiler Capacity
+      - entity: sensor.wp_boiler_total_hours
+        name: Total Hours
+
+  - type: entities
+    title: Communicatie
+    show_header_toggle: false
+    entities:
+      - entity: sensor.wp_boiler_hmi_messages_handled
+        name: HMI Messages Handled
+      - entity: sensor.wp_boiler_hmi_messages_sent
+        name: HMI Messages Sent
+      - entity: sensor.wp_boiler_hmi_crc_errors
+        name: HMI CRC Errors
+      - entity: sensor.wp_boiler_main_messages_handled
+        name: Main Messages Handled
+      - entity: sensor.wp_boiler_main_messages_sent
+        name: Main Messages Sent
+      - entity: sensor.wp_boiler_main_crc_errors
+        name: Main CRC Errors
+
+  - type: custom:apexcharts-card
+    graph_span: 10d
+    update_interval: 5m
+    cache: true
+    span:
+      end: day
+      offset: -1sec
+    header:
+      show: true
+      title: Wh per dag
+    apex_config:
+      xaxis:
+        labels:
+          format: dd-MM
+          show: true
+          showAlways: true
+      yaxis:
+        forceNiceScale: true
+        decimalsInFloat: 0
+        min: 0
+      chart:
+        type: area
+        height: 250
+      stroke:
+        show: true
+        width: 1
+      legend:
+        show: true
+      dataLabels:
+        enabled: false
+        distributed: true
+      fill:
+        type: gradient
+        gradient:
+          shadeIntensity: 0.1
+          opacityFrom: 0.25
+          opacityTo: 1
+          inverseColors: true
+          stops:
+            - 0
+            - 90
+            - 100
+    series:
+      - entity: sensor.wp_boiler_vandaag
+        type: column
+        name: Verbruikt
+        float_precision: 3
+        group_by:
+          func: max
+          duration: 23h59m59s
+
+  - type: entities
+    entities:
+      - entity: switch.wpboiler_boost
+        name: Solar boost
+      - entity: sensor.wpboiler_boiler_temperatuur
